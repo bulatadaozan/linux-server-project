@@ -146,4 +146,12 @@ Ich verbinde mich mit der Vm mit meinem private key, den Nutzernamen und die ip 
 ssh -i ~/.ssh/linux-server-vm_key.pem azureuser@<VM_IP>
 ![SSH-Login in die Azure-VM](images/SSHLogin.png)
 
+#### Schritt 6.1 Paketupgrades
+
+Ich bringe meine VM auf den neusten Stand mit Sudo apt Update und Upgrade
+![Teil vom Upgrade Output](images/UpgradeOutput.png)
+
+Der Output empfiehlt einen Neustart um das neue Kernel 7.0.0-1027-azure zu laden, was ich mit sudo reboot machen werde.
+Danach kann ich mit uname -r die Kernelversion ansehen
+![uname -r vorm reboot](images/KernerPreBoot.png)
 
