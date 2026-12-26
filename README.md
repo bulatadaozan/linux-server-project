@@ -153,5 +153,5 @@ Ich bringe meine VM auf den neusten Stand mit Sudo apt Update und Upgrade
 
 Der Output empfiehlt einen Neustart um das neue Kernel 7.0.0-1027-azure zu laden, was ich mit sudo reboot machen werde.
 Danach kann ich mit uname -r die Kernelversion ansehen
-![uname -r vorm reboot](images/KernerPreBoot.png)
+![uname -r vorm reboot](images/KernelPreBoot.png)
 
