@@ -168,5 +168,10 @@ zu ändern
 ### Schritt 7 Deploy-Nutzer
 
 Ich will am Ende vom Projekt eine laufende Website haben, die in einem Ordner liegt. Zugriff zu diesem Ordner erfolgt durch einen Nutzer namens Deploy.
+Später wird dieser einen SSH-Schlüssel bekommen mit dem man dann durch den User auf die website zugreifen kann, deshalb kriegt er noch keinen Passwort
+Danach mach ich einen Ordner in dem die Website liegen wird und mache deploy zu dem besitzer des Ordners.
+
+![Deploy Nutzer und Website Ordner](images/DeployAndDir)
+
 
 
