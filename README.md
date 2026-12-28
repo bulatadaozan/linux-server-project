@@ -140,14 +140,14 @@ Aufgrund der Einschränkungen meines Studentenabos und der VM Einstellung kann m
 zum Beispiel Entra ID, automatisches herunterfahren etc. welches für mein Ziel allerdings nicht notwendig sind.
 
 
-#### Schritt 6 VM Server Konfigurationen
+### Schritt 6 VM Server Konfigurationen
 
 Ich verbinde mich mit der Vm mit meinem private key, den Nutzernamen und die ip Adresse der VM
 ssh -i ~/.ssh/linux-server-vm_key.pem azureuser@<VM_IP>
 
 ![SSH-Login in die Azure-VM](images/SSHLogin.png)
 
-#### Schritt 6.1 Paketupgrades
+#### Schritt 6.1 Paket- und Kernelupgrades
 
 Ich bringe meine VM auf den neusten Stand mit Sudo apt Update und Upgrade
 
@@ -157,4 +157,16 @@ Der Output empfiehlt einen Neustart um das neue Kernel 7.0.0-1027-azure zu laden
 Danach kann ich mit uname -r die Kernelversion ansehen
 
 ![uname -r vorm reboot](images/KernelPreBoot.png)
+
+![uname -r nach dem reboot](images/KernelPostBoot.png) 
+
+Mit Systemctl status unattended-upgrades kann ich prüfen ob automatische Sicherheitsupdates aktiv sind. In meinem Fall sind diese aktiv und ich brauche nichts
+zu ändern
+
+![Status vom unattended-upgrades](images/UnattendedUpgrades)
+
+### Schritt 7 Deploy-Nutzer
+
+Ich will am Ende vom Projekt eine laufende Website haben, die in einem Ordner liegt. Zugriff zu diesem Ordner erfolgt durch einen Nutzer namens Deploy.
+
 
