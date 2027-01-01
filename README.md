@@ -211,3 +211,15 @@ wie bsp. 'pubkeykeyauthentication' auf 'no' gesetzt, dann hätte ich mich nicht 
 Deshalb ist es wichtig bei diesem Schritt den ersten Terminal nicht zu schließen weil ich mich in diesem Fall ausgesperrt hätte.
 Da der Login aber problemlos verlief, kann ich den alten Terminal schließen.
 
+#### Schritt 8.2 fail2ban
+
+fail2ban ist ein Sicherheitsprogramm der bei mehreren falschen Anmeldeversuchen die Ip-Adresse sperrt und SSH Logs speichert.
+Es ist ein fertiges Installationspaket weshalb es mit apt update und upgrade installiert werden kann.
+
+![fail2ban Installation](images/fail2banInstallation.png)
+
+Die oberen Meldungen nach dem upgrade zeigen dass kein Neustart oder Reboot nötig ist.
+Nach dem aktivieren mit '--now' startet fail2ban direkt und ab jetzt bei jedem hochfahren automatisch.
+
+![fail2ban Status](images/fail2banStatus.png) 
+
