@@ -237,4 +237,12 @@ Port 80 und 443 sind für die Website.
 
 ![ufw Aktivierung und Status](images/ufwAktivierung.png)
 
+#### Schritt 9.2 Vergleich mit Azure-NSG
+
+Vor der VM sitzt die Azure-NSG. Eine Verbindung geht ein wenn die beiden Firewalls diese erlaubt.
+
+![Azure-NSG Ports](images/AzureNSG.png)
+
+Port 22 für SSH ist offen. Später, wenn Nginx läuft, öffne ich Port 80 weil er gerade noch nicht nötig ist.
+
 
