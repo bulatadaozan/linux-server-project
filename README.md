@@ -245,4 +245,28 @@ Vor der VM sitzt die Azure-NSG. Eine Verbindung geht ein wenn die beiden Firewal
 
 Port 22 für SSH ist offen. Später, wenn Nginx läuft, öffne ich Port 80 weil er gerade noch nicht nötig ist.
 
+### Schritt 10 Logs + Überwachung
 
+Ich lasse mir bisherigen 20 SSH Logs ausgeben und schaue ob es neben meinen Anmeldungen noch andere Versuche gab.
+
+![Letzten 20 SSH-Logs](images/SSHLogs.png)
+
+Es gab Anmeldeversuche als root, Port-Scans und andere. Alle wurden abgelehnt weil sie nicht den Schlüssel haben.
+Ich benutze fail2ban um zu gucken ob es reagiert hat.
+
+![fail2ban Protokoll](images/SSHLogsUndfail2ban.png)
+
+Es hat die fehlgeschlagenen Anmeldungen protokolliert aber noch keine IP-Adressen blockiert. Vermutlich weil die Bots zu langsam sind.
+Um noch weiteren Schutz zu gewähren werde ich die Azure-NSG strenger setzen, damit Bots nicht verbinden können.
+
+![Azure-NSGAnpassung](images/AzureNSGAnpassung.png)
+
+Anstelle von vorhin 'Any' wird für den Login nur noch meine IP-Adresse erlaubt. Die gelbe Warnung vorhin sagte dass Port 22 fürs Internet offen ist und nun nicht mehr.
+Ich teste erneut die Verbindung auf einem zweiten Terminal und die Verbindung klappt.
+Nun warte ich ein wenig und werde mir wieder die Logs anzeigen lassen um zu sehen ob die NSG Regel funktioniert.
+
+![SSH-Logs nach NSG Anpassung](images/SSHLogsDanach.png)
+
+Seit der NSG Anpassung gab es keinen weiteren Versuch mehr außer meinen eigenen. Davor gab es alle paar Minuten Versuche doch jetzt nicht mehr was der Beweis ist.
+Hiermit ist der Server mit dem Prinzip Defense in Depth geschützt: Mehrere Schichten (NSG, ufw, fail2ban, SSH nur mit key) sichern ihn ab. Fällt eine aus,
+schützen die anderen weiter.
