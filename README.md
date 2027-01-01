@@ -223,3 +223,18 @@ Nach dem aktivieren mit '--now' startet fail2ban direkt und ab jetzt bei jedem h
 
 ![fail2ban Status](images/fail2banStatus.png) 
 
+### Schritt 9 Firewall
+
+#### Schritt 9.1 Firewall auf dem Server
+
+mit 'ufw' lege ich fest welche Verbindungen akzeptiert werden. Alle anderen werden blockiert.
+
+![ufw Ports](images/ufwPorts.png)
+
+SSH muss vor dem einschalten erlaubt werden um mich nicht auszusperren. 
+Um das zu testen hab ich wieder nach der Aktivierung einen zweiten Terminal genutzt und die Anmeldung funktioniert.
+Port 80 und 443 sind für die Website.
+
+![ufw Aktivierung und Status](images/ufwAktivierung.png)
+
+
