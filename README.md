@@ -204,7 +204,7 @@ Die Konfiguration wird erst übernommen bei einem Neustart von sshd was ich mit 
 Die Leere Zeile zeigt erneut dass es keine Probleme gab und die Konfigurationen übernommen wurden. Den Login teste ich mit einem zweiten Terminal
 und rufe auf diesem die Einstellungen mit dem selben Befehl wieder auf.
 
-![Einstellungen nach Neustart auf zweiten Terminal](ZweiterTerminal.png)
+![Einstellungen nach Neustart auf zweiten Terminal](images/ZweiterTerminal.png)
 
 Der Login hat geklappt und die gewünschten Einstellungen wurden übernommen. Wenn es ein Problem gäbe oder ich einen Fehler gemacht hätte,
 wie bsp. 'pubkeykeyauthentication' auf 'no' gesetzt, dann hätte ich mich nicht mit dem public key anmelden können.
