@@ -165,13 +165,49 @@ zu ändern
 
 ![Status vom unattended-upgrades](images/UnattendedUpgrades)
 
-### Schritt 7 Deploy-Nutzer
+### Schritt 7 Deploy-Nutzer und Website Ordner
 
 Ich will am Ende vom Projekt eine laufende Website haben, die in einem Ordner liegt. Zugriff zu diesem Ordner erfolgt durch einen Nutzer namens Deploy.
-Später wird dieser einen SSH-Schlüssel bekommen mit dem man dann durch den User auf die website zugreifen kann, deshalb kriegt er noch keinen Passwort
-Danach mach ich einen Ordner in dem die Website liegen wird und mache deploy zu dem besitzer des Ordners.
+Später wird dieser einen SSH-Schlüssel bekommen mit dem man dann durch den User auf die Website zugreifen kann, deshalb kriegt er noch keinen Passwort
+Danach mach ich einen Ordner in dem die Website liegen wird und mache deploy zu dem Besitzer des Ordners.
+Er wird nur die Ordnerrechte bekommen und sonst nichts wegen dem Prinzip Least Privilege: Jeder bekommt nur die Rechte die er braucht.
+Sollte sein Zugriff geknackt werden, ist nicht gleich der Ganze Server betroffen.
 
 ![Deploy Nutzer und Website Ordner](images/DeployAndDir)
 
+### Schritt 8 SSH absichern
 
+Weil die VM über das Internet per SSH erreichbar ist, möchte ich den Zugang weiter einschränken.
+
+#### Schritt 8.1 Root und Passwort Login
+
+zuerst prüfe ich die aktuellen Einstellungen
+
+![Einstellungen zu Beginn](images/EinstellungsStand)
+
+Passwortanmeldung ist bereits aus, allerdings kann man sich noch bei root 'ohne Passwort' anmelden was heißt dass man sich mit dem Key bei root einloggen kann.
+Das ändere ich mit einer config Datei '10-hardening.conf' im '/etc/ssh/sshd_config.d' wo auch andere config Dateien liegen. 
+Darin übernehme ich die 2 korrekten Einstellung und ändere die 'permitrootlogin' von 'without-password' zu 'no'
+
+![config Datei im sshd_config.d Ordner](images/ConfigDatei.png)
+
+Diese werden beim Start vom sshd eingelesen und die darin liegenden Einstellungen werden übernommen. 
+Bei config Dateien bilden die Zahlen die Priorität wie sie gelesen werden und falls ähnliche Einstellungen in unterschiedlichen Dateien liegen, 
+zählt der erste Wert. Das ist der Grund für die 10.
+Hardening ist frei gewählt, steht für Härtung für spätere Sortierung.
+
+Die Datei prüfe ich mit sudo sshd -t. Die Leere Zeile zeigt dass es keine Probleme gibt und die Konfiguration klappen würde.
+Die Konfiguration wird erst übernommen bei einem Neustart von sshd was ich mit systemctl restart sshd mache.
+
+![Neustart von sshd](images/NeustartMitConfig.png)
+
+Die Leere Zeile zeigt erneut dass es keine Probleme gab und die Konfigurationen übernommen wurden. Den Login teste ich mit einem zweiten Terminal
+und rufe auf diesem die Einstellungen mit dem selben Befehl wieder auf.
+
+![Einstellungen nach Neustart auf zweiten Terminal](ZeiterTerminal.png)
+
+Der Login hat geklappt und die gewünschten Einstellungen wurden übernommen. Wenn es ein Problem gäbe oder ich einen Fehler gemacht hätte,
+wie bsp. 'pubkeykeyauthentication' auf 'no' gesetzt, dann hätte ich mich nicht mit dem public key anmelden können.
+Deshalb ist es wichtig bei diesem Schritt den ersten Terminal nicht zu schließen weil ich mich in diesem Fall ausgesperrt hätte.
+Da der Login aber problemlos verlief, kann ich den alten Terminal schließen.
 
