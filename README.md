@@ -163,7 +163,7 @@ Danach kann ich mit uname -r die Kernelversion ansehen
 Mit Systemctl status unattended-upgrades kann ich prüfen ob automatische Sicherheitsupdates aktiv sind. In meinem Fall sind diese aktiv und ich brauche nichts
 zu ändern
 
-![Status vom unattended-upgrades](images/UnattendedUpgrades)
+![Status vom unattended-upgrades](images/UnattendedUpgrades.png)
 
 ### Schritt 7 Deploy-Nutzer und Website Ordner
 
@@ -173,7 +173,7 @@ Danach mach ich einen Ordner in dem die Website liegen wird und mache deploy zu 
 Er wird nur die Ordnerrechte bekommen und sonst nichts wegen dem Prinzip Least Privilege: Jeder bekommt nur die Rechte die er braucht.
 Sollte sein Zugriff geknackt werden, ist nicht gleich der Ganze Server betroffen.
 
-![Deploy Nutzer und Website Ordner](images/DeployAndDir)
+![Deploy Nutzer und Website Ordner](images/DeployAndDir.png)
 
 ### Schritt 8 SSH absichern
 
@@ -183,7 +183,7 @@ Weil die VM über das Internet per SSH erreichbar ist, möchte ich den Zugang we
 
 zuerst prüfe ich die aktuellen Einstellungen
 
-![Einstellungen zu Beginn](images/EinstellungsStand)
+![Einstellungen zu Beginn](images/EinstellungsStand.png)
 
 Passwortanmeldung ist bereits aus, allerdings kann man sich noch bei root 'ohne Passwort' anmelden was heißt dass man sich mit dem Key bei root einloggen kann.
 Das ändere ich mit einer config Datei '10-hardening.conf' im '/etc/ssh/sshd_config.d' wo auch andere config Dateien liegen. 
@@ -204,7 +204,7 @@ Die Konfiguration wird erst übernommen bei einem Neustart von sshd was ich mit 
 Die Leere Zeile zeigt erneut dass es keine Probleme gab und die Konfigurationen übernommen wurden. Den Login teste ich mit einem zweiten Terminal
 und rufe auf diesem die Einstellungen mit dem selben Befehl wieder auf.
 
-![Einstellungen nach Neustart auf zweiten Terminal](ZeiterTerminal.png)
+![Einstellungen nach Neustart auf zweiten Terminal](ZweiterTerminal.png)
 
 Der Login hat geklappt und die gewünschten Einstellungen wurden übernommen. Wenn es ein Problem gäbe oder ich einen Fehler gemacht hätte,
 wie bsp. 'pubkeykeyauthentication' auf 'no' gesetzt, dann hätte ich mich nicht mit dem public key anmelden können.
